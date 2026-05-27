@@ -111,7 +111,8 @@ def run_timer(label, duration_seconds, color):
 def load_sessions():
     if os.path.exists(SESSIONS_FILE):
         with open(SESSIONS_FILE) as f:
-            return json.load(f)
+            data = json.load(f)
+            return data if isinstance(data, list) else [data]
     return []
 
 
@@ -151,8 +152,6 @@ def show_stats():
     if work_sessions:
         print(fmt("  Session log:", GRAY))
         for s in today_sessions:
-            icon = "🍅" if s["type"] == "work" else "☕"
-            # fallback icon for terminals that don't render emoji
             icon_txt = "[W]" if s["type"] == "work" else "[B]"
             label = s["type"].title()
             print(f"    {fmt(s['time'], GRAY)}  {icon_txt}  {label} — {s['minutes']} min")
